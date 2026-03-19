@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dharmik Gadhiya — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --bg:#02040a;--bg2:#070b14;--panel:#0a0f1e;
+  --border:rgba(0,255,200,0.12);
+  --neon:#00ffc8;--neon2:#ff006e;--neon3:#7000ff;
+  --text:#c8ffe8;--muted:#4a7a6a;
+  --f-display:'Orbitron',monospace;
+  --f-body:'Rajdhani',sans-serif;
+  --f-mono:'JetBrains Mono',monospace;
+}
+
+/* ===== LANGUAGE SYSTEM — BULLETPROOF ===== */
+/* Default: show EN, hide DE */
+.t-de{display:none!important}
+.t-en{display:block}
+span.t-en{display:inline}
+
+/* When html[data-lang="de"]: show DE, hide EN */
+html[data-lang="de"] .t-en{display:none!important}
+html[data-lang="de"] .t-de{display:block!important}
+html[data-lang="de"] span.t-en{display:none!important}
+html[data-lang="de"] span.t-de{display:inline!important}
+
+/* ===== BASE ===== */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--f-body);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* Scanline effect */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.05) 3px,rgba(0,0,0,0.05) 4px);
+  pointer-events:none;z-index:9000;
+}
+
+/* Animated grid */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,255,200,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,200,0.035) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 25s linear infinite;
+  will-change:background-position;
+}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:60px 60px}}
+
+/* Glow orbs — GPU accelerated */
+.orb{
+  position:fixed;border-radius:50%;
+  filter:blur(100px);pointer-events:none;z-index:0;
+  will-change:transform;
+}
+.orb1{width:500px;height:500px;background:rgba(0,255,200,0.055);top:-100px;left:-100px;animation:float1 9s ease-in-out infinite}
+.orb2{width:400px;height:400px;background:rgba(255,0,110,0.045);bottom:-50px;right:-100px;animation:float2 11s ease-in-out infinite}
+.orb3{width:300px;height:300px;background:rgba(112,0,255,0.05);top:45%;left:38%;animation:float1 13s ease-in-out infinite 2s}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-35px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(35px)}}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;
+  background:rgba(2,4,10,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--f-display);font-size:.95rem;
+  color:var(--neon);text-shadow:0 0 18px rgba(0,255,200,0.7);
+  letter-spacing:3px;
+}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-family:var(--f-mono);font-size:.65rem;
+  color:var(--muted);text-decoration:none;
+  letter-spacing:2px;text-transform:uppercase;
+  transition:color .25s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--neon);
+  transform:scaleX(0);transition:transform .25s;
+}
+.nav-links a:hover{color:var(--neon)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.lang-wrap{display:flex;gap:.3rem}
+.lbtn{
+  font-family:var(--f-mono);font-size:.62rem;
+  padding:.28rem .65rem;background:transparent;
+  border:1px solid var(--muted);color:var(--muted);
+  cursor:pointer;letter-spacing:1px;transition:all .25s;
+}
+.lbtn.on{border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px rgba(0,255,200,.25)}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 3rem 4rem;gap:3rem;
+  position:relative;z-index:1;
+}
+.hero-left{flex:1}
+
+.eyebrow{
+  font-family:var(--f-mono);font-size:.68rem;
+  color:var(--neon);letter-spacing:5px;text-transform:uppercase;
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:fadeUp .7s ease forwards .2s;
+}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+
+.hero-name{
+  font-family:var(--f-display);
+  font-size:clamp(2.8rem,7vw,6.5rem);
+  font-weight:900;line-height:1;
+  margin-bottom:1rem;
+  opacity:0;animation:fadeUp .7s ease forwards .4s;
+}
+.n1{display:block;color:transparent;-webkit-text-stroke:1px var(--neon);text-shadow:0 0 40px rgba(0,255,200,.25)}
+.n2{display:block;color:var(--neon);text-shadow:0 0 60px rgba(0,255,200,.5)}
+
+.hero-role{
+  font-family:var(--f-mono);font-size:.82rem;
+  color:var(--muted);letter-spacing:2px;margin-bottom:1.8rem;
+  opacity:0;animation:fadeUp .7s ease forwards .6s;
+}
+.hero-role .hl{color:var(--neon2)}
+
+.hero-bio{
+  font-size:1rem;color:rgba(200,255,232,.6);
+  line-height:1.9;max-width:520px;margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .7s ease forwards .8s;
+}
+
+.ctas{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s ease forwards 1s;
+}
+.cta-p{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:2px;
+  padding:.82rem 1.8rem;background:var(--neon);color:var(--bg);
+  text-decoration:none;font-weight:700;text-transform:uppercase;
+  position:relative;overflow:hidden;transition:box-shadow .3s;
+}
+.cta-p::before{
+  content:'';position:absolute;inset:0;background:var(--neon2);
+  transform:translateX(-101%);transition:transform .3s;
+}
+.cta-p span{position:relative;z-index:1}
+.cta-p:hover::before{transform:translateX(0)}
+.cta-p:hover{box-shadow:0 0 30px rgba(255,0,110,.4)}
+.cta-g{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:2px;
+  padding:.82rem 1.8rem;background:transparent;color:var(--neon);
+  text-decoration:none;border:1px solid var(--neon);text-transform:uppercase;
+  transition:all .3s;
+}
+.cta-g:hover{background:rgba(0,255,200,.07);box-shadow:0 0 20px rgba(0,255,200,.15)}
+
+/* ID Card */
+.hero-right{width:300px;flex-shrink:0;opacity:0;animation:fadeUp .7s ease forwards 1.2s}
+.id-card{
+  border:1px solid var(--border);background:rgba(0,255,200,.025);
+  padding:1.5rem;position:relative;
+}
+.id-card::before{
+  content:'SYS_ID // DG-2026';
+  position:absolute;top:-9px;left:1rem;
+  font-family:var(--f-mono);font-size:.55rem;
+  color:var(--neon);background:var(--bg);padding:0 .5rem;letter-spacing:2px;
+}
+.id-avatar{
+  width:76px;height:76px;border:2px solid var(--neon);
+  background:linear-gradient(135deg,rgba(0,255,200,.1),rgba(112,0,255,.1));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-size:1.7rem;
+  color:var(--neon);text-shadow:0 0 20px var(--neon);
+  margin-bottom:1rem;box-shadow:0 0 20px rgba(0,255,200,.15);
+}
+.id-rows{display:grid;gap:.5rem}
+.id-row{
+  display:flex;justify-content:space-between;
+  font-family:var(--f-mono);font-size:.64rem;
+  padding:.35rem 0;border-bottom:1px solid rgba(0,255,200,.07);
+}
+.id-k{color:var(--muted);letter-spacing:1px}
+.id-v{color:var(--text)}
+.id-v.g{color:var(--neon)}
+.dot{
+  display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--neon);box-shadow:0 0 6px var(--neon);
+  animation:blink 1.5s ease-in-out infinite;margin-right:.3rem;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ===== SECTION BASE ===== */
+.sec{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding:6rem 3rem}
+.sec-label{
+  font-family:var(--f-mono);font-size:.62rem;
+  color:var(--neon);letter-spacing:5px;text-transform:uppercase;
+  margin-bottom:.5rem;display:flex;align-items:center;gap:1rem;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.sec-title{
+  font-family:var(--f-display);
+  font-size:clamp(1.7rem,4vw,2.8rem);
+  font-weight:900;color:var(--text);
+  margin-bottom:3rem;
+  text-shadow:0 0 30px rgba(0,255,200,.15);
+}
+
+/* ===== ABOUT ===== */
+#about{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+.bio p{font-size:.95rem;color:rgba(200,255,232,.62);line-height:2;margin-bottom:1.2rem}
+.bio p strong{color:var(--neon);font-weight:600}
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);margin-top:2rem;
+}
+.sbox{background:var(--bg2);padding:1.2rem;text-align:center}
+.sn{
+  font-family:var(--f-display);font-size:1.5rem;
+  color:var(--neon);text-shadow:0 0 18px rgba(0,255,200,.5);display:block;
+}
+.sl{font-family:var(--f-mono);font-size:.55rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.edu-list{display:grid;gap:1px}
+.edu-item{
+  background:rgba(0,255,200,.02);border:1px solid var(--border);
+  border-left:3px solid var(--neon);padding:1.1rem 1.4rem;transition:all .3s;
+}
+.edu-item:hover{background:rgba(0,255,200,.045);box-shadow:0 0 18px rgba(0,255,200,.07)}
+.edu-deg{font-family:var(--f-body);font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.edu-uni{font-family:var(--f-mono);font-size:.65rem;color:var(--neon);margin-bottom:.15rem}
+.edu-date{font-family:var(--f-mono);font-size:.6rem;color:var(--muted)}
+
+/* ===== PROJECTS ===== */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.proj-card{
+  background:var(--bg);padding:1.8rem;
+  position:relative;overflow:hidden;transition:background .35s;
+}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--neon),var(--neon3),var(--neon2));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s;
+}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-card:hover{background:rgba(0,255,200,.018)}
+.proj-num{font-family:var(--f-mono);font-size:.58rem;color:var(--neon2);letter-spacing:3px;margin-bottom:.7rem}
+.proj-name{font-family:var(--f-display);font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:.9rem;line-height:1.4}
+.metrics{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem}
+.m{font-family:var(--f-mono);font-size:.58rem;color:var(--neon);border:1px solid rgba(0,255,200,.2);padding:.18rem .45rem;background:rgba(0,255,200,.04)}
+.proj-desc{font-size:.85rem;color:rgba(200,255,232,.5);line-height:1.8;margin-bottom:1.3rem}
+.stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.3rem}
+.stag{font-family:var(--f-mono);font-size:.58rem;padding:.18rem .45rem;background:rgba(112,0,255,.08);border:1px solid rgba(112,0,255,.25);color:rgba(200,180,255,.75);letter-spacing:1px}
+.proj-link{font-family:var(--f-mono);font-size:.62rem;color:var(--neon);text-decoration:none;letter-spacing:3px;display:inline-flex;align-items:center;gap:.6rem;transition:all .25s}
+.proj-link:hover{color:var(--neon2);gap:1.1rem}
+
+/* ===== SKILLS ===== */
+#skills{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.5rem}
+.sblock{background:var(--bg);padding:1.4rem}
+.sblock-title{font-family:var(--f-mono);font-size:.6rem;color:var(--neon);letter-spacing:3px;text-transform:uppercase;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem}
+.pill{font-family:var(--f-mono);font-size:.65rem;padding:.3rem .7rem;border:1px solid var(--border);color:var(--text);background:rgba(0,255,200,.018);transition:all .25s;cursor:default}
+.pill:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,255,200,.045);text-shadow:0 0 8px rgba(0,255,200,.4)}
+.lang-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.lbar-item{background:var(--bg);padding:1.1rem 1.4rem;display:flex;justify-content:space-between;align-items:center}
+.lbar-name{font-family:var(--f-body);font-size:.95rem;font-weight:700;color:var(--text)}
+.lbar-right{text-align:right}
+.lbar-lvl{font-family:var(--f-mono);font-size:.6rem;color:var(--neon);letter-spacing:2px}
+.bar{width:80px;height:2px;background:var(--border);margin-top:.35rem}
+.bar-fill{height:100%;background:var(--neon);box-shadow:0 0 6px var(--neon)}
+
+/* ===== CERTIFICATIONS ===== */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.5rem}
+.cert-card{
+  border:1px solid var(--border);background:var(--bg2);
+  overflow:hidden;transition:all .35s;position:relative;
+}
+.cert-card:hover{border-color:var(--neon);box-shadow:0 0 35px rgba(0,255,200,.09)}
+/* badge top */
+.cert-top{
+  background:linear-gradient(135deg,rgba(0,255,200,.05),rgba(112,0,255,.05));
+  border-bottom:1px solid var(--border);
+  padding:2rem;display:flex;align-items:center;justify-content:center;
+  min-height:155px;position:relative;
+}
+.cert-plat{
+  position:absolute;top:.7rem;right:.7rem;
+  font-family:var(--f-mono);font-size:.52rem;
+  color:var(--neon2);border:1px solid rgba(255,0,110,.3);
+  padding:.18rem .45rem;letter-spacing:2px;background:rgba(255,0,110,.05);
+}
+/* hex badge */
+.hex-wrap{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
+.hex-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.hex-inner{position:relative;z-index:1;text-align:center}
+.badge-icon{font-size:1.7rem;display:block;filter:drop-shadow(0 0 7px var(--neon))}
+.badge-txt{font-family:var(--f-mono);font-size:.4rem;color:var(--neon);letter-spacing:1px;text-transform:uppercase;margin-top:.15rem}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(0,255,200,.18);animation:rp 3s ease-in-out infinite}
+.ring1{width:120px;height:120px}
+.ring2{width:140px;height:140px;border-color:rgba(0,255,200,.07);animation-delay:1s}
+@keyframes rp{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+/* cert body */
+.cert-body{padding:1.4rem}
+.cert-name{font-family:var(--f-display);font-size:.78rem;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:.65rem}
+.cert-desc{font-family:var(--f-mono);font-size:.62rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.ctags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.ctag{font-family:var(--f-mono);font-size:.52rem;padding:.12rem .4rem;border:1px solid rgba(0,255,200,.13);color:rgba(0,255,200,.55);letter-spacing:1px}
+.cert-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:.9rem}
+.cert-status{font-family:var(--f-mono);font-size:.58rem;color:var(--neon);display:flex;align-items:center;gap:.35rem}
+.cert-btn{
+  font-family:var(--f-mono);font-size:.6rem;color:var(--bg);
+  background:var(--neon);text-decoration:none;padding:.38rem .85rem;
+  letter-spacing:1px;text-transform:uppercase;transition:all .25s;
+}
+.cert-btn:hover{background:var(--neon2);box-shadow:0 0 18px rgba(255,0,110,.35)}
+
+/* ===== FOOTER ===== */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);padding:2.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-l{font-family:var(--f-mono);font-size:.65rem;color:var(--muted)}
+.foot-l span{color:var(--neon)}
+.foot-r{display:flex;gap:1.5rem}
+.foot-r a{font-family:var(--f-mono);font-size:.62rem;color:var(--muted);text-decoration:none;letter-spacing:2px;transition:color .25s}
+.foot-r a:hover{color:var(--neon)}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #hero{flex-direction:column;padding:6rem 1.5rem 3rem;gap:2rem}
+  .hero-right{width:100%}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .wrap{padding:4rem 1.5rem}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="orb orb1" aria-hidden="true"></div>
+<div class="orb orb2" aria-hidden="true"></div>
+<div class="orb orb3" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo">DG<span style="color:var(--neon2)">://</span>PORTFOLIO</div>
+  <div class="nav-links">
+    <a href="#about"><span class="t-en">About</span><span class="t-de">Über mich</span></a>
+    <a href="#projects"><span class="t-en">Projects</span><span class="t-de">Projekte</span></a>
+    <a href="#skills"><span class="t-en">Skills</span><span class="t-de">Fähigkeiten</span></a>
+    <a href="#certifications"><span class="t-en">Certs</span><span class="t-de">Zertifikate</span></a>
+  </div>
+  <div class="lang-wrap">
+    <button class="lbtn on" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="lbtn"    id="btn-de" onclick="setLang('de')">DE</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="sec">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="t-en">DATA SCIENTIST &amp; ML ENGINEER</span>
+      <span class="t-de">DATENWISSENSCHAFTLER &amp; ML-INGENIEUR</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="n1">DHARMIK</span>
+      <span class="n2">GADHIYA</span>
+    </h1>
+    <p class="hero-role">
+      <span class="t-en">MSc CS @ <span class="hl">Frankfurt UAS</span> &nbsp;·&nbsp; Python &nbsp;·&nbsp; ML &nbsp;·&nbsp; Data</span>
+      <span class="t-de">MSc Informatik @ <span class="hl">Frankfurt UAS</span> &nbsp;·&nbsp; Python &nbsp;·&nbsp; ML &nbsp;·&nbsp; Daten</span>
+    </p>
+    <div class="hero-bio">
+      <span class="t-en">Master's student specializing in <strong style="color:var(--neon)">data analysis, statistical modeling &amp; machine learning</strong>. Building scalable systems handling 120K+ daily transactions. Passionate about turning raw data into decisions.</span>
+      <span class="t-de">Masterstudent mit Schwerpunkt <strong style="color:var(--neon)">Datenanalyse, statistische Modellierung &amp; Machine Learning</strong>. Aufbau skalierbarer Systeme für 120K+ tägliche Transaktionen.</span>
+    </div>
+    <div class="ctas">
+      <a href="https://github.com/Dharmik0207" target="_blank" rel="noopener" class="cta-p"><span>⟶ GITHUB</span></a>
+      <a href="https://www.linkedin.com/in/dharmik-gadhiya-96261425b/" target="_blank" rel="noopener" class="cta-g">LINKEDIN</a>
+      <a href="mailto:dharmikgadhiya0207@gmail.com" class="cta-g">
+        <span class="t-en">CONTACT</span>
+        <span class="t-de">KONTAKT</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="id-card">
+      <div class="id-avatar">DG</div>
+      <div class="id-rows">
+        <div class="id-row"><span class="id-k">STATUS</span><span class="id-v g"><span class="dot"></span>AVAILABLE</span></div>
+        <div class="id-row"><span class="id-k">LOCATION</span><span class="id-v">Frankfurt, DE</span></div>
+        <div class="id-row"><span class="id-k">DEGREE</span><span class="id-v">MSc CS 2026</span></div>
+        <div class="id-row"><span class="id-k">PYTHON</span><span class="id-v g">EXPERT</span></div>
+        <div class="id-row"><span class="id-k">ML / AI</span><span class="id-v g">ADVANCED</span></div>
+        <div class="id-row"><span class="id-k">GERMAN</span><span class="id-v">B2 LEVEL</span></div>
+        <div class="id-row"><span class="id-k">ROWS</span><span class="id-v g">160,000+</span></div>
+        <div class="id-row"><span class="id-k">ML ACC.</span><span class="id-v g">85%+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="sec-label reveal">
+      <span class="t-en">01 — ABOUT</span>
+      <span class="t-de">01 — ÜBER MICH</span>
+    </div>
+    <div class="sec-title reveal">
+      <span class="t-en">Who I Am</span>
+      <span class="t-de">Wer ich bin</span>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <div class="bio reveal">
+          <p class="t-en">I'm a <strong>Master's student in Computer Science</strong> at Frankfurt University of Applied Sciences, specializing in High Integrity Systems. My core focus is <strong>data analysis, machine learning, and risk modeling</strong> — building systems that detect patterns and drive better decisions.</p>
+          <p class="t-de">Ich bin <strong>Masterstudent der Informatik</strong> an der Frankfurt University of Applied Sciences mit Schwerpunkt High Integrity Systems. Mein Fokus liegt auf <strong>Datenanalyse, Machine Learning und Risikomodellierung</strong>.</p>
+          <p class="t-en">At <strong>LoopDrill Pvt. Ltd.</strong>, I built Python backends handling 80K–120K daily transactions, developed predictive risk models, and saved 20 monthly hours through reporting optimization.</p>
+          <p class="t-de">Bei <strong>LoopDrill Pvt. Ltd.</strong> entwickelte ich Python-Backends für 80K–120K tägliche Transaktionen und sparte durch Optimierung monatlich 20 Stunden Analysezeit.</p>
+        </div>
+        <div class="stat-strip reveal">
+          <div class="sbox"><span class="sn">160K+</span><span class="sl"><span class="t-en">Rows Analyzed</span><span class="t-de">Datensätze</span></span></div>
+          <div class="sbox"><span class="sn">85%+</span><span class="sl">ML Accuracy</span></div>
+          <div class="sbox"><span class="sn">20h</span><span class="sl"><span class="t-en">Saved/Month</span><span class="t-de">Gespart/Mo.</span></span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label reveal" style="margin-bottom:1.2rem">
+          <span class="t-en">EDUCATION</span>
+          <span class="t-de">BILDUNG</span>
+        </div>
+        <div class="edu-list reveal">
+          <div class="edu-item">
+            <div class="edu-deg"><span class="t-en">MSc Computer Science — High Integrity Systems</span><span class="t-de">MSc Informatik — High Integrity Systems</span></div>
+            <div class="edu-uni">Frankfurt University of Applied Sciences</div>
+            <div class="edu-date">04/2022 – 03/2026 · Frankfurt, Germany</div>
+          </div>
+          <div class="edu-item" style="border-left-color:var(--neon2)">
+            <div class="edu-deg"><span class="t-en">Bachelor of Computer Engineering</span><span class="t-de">Bachelor Computer Engineering</span></div>
+            <div class="edu-uni">Babaria Institute of Technologies</div>
+            <div class="edu-date">04/2017 – 04/2021 · Vadodara, India</div>
+          </div>
+          <div class="edu-item" style="border-left-color:var(--neon3)">
+            <div class="edu-deg"><span class="t-en">Science Stream — CBSE Board</span><span class="t-de">Science Stream — CBSE</span></div>
+            <div class="edu-uni">P.P. Savani Chaitanya Vidya Sankul</div>
+            <div class="edu-date">06/2015 – 03/2017 · Gujarat, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="sec">
+  <div class="wrap">
+    <div class="sec-label reveal">
+      <span class="t-en">02 — PROJECTS</span>
+      <span class="t-de">02 — PROJEKTE</span>
+    </div>
+    <div class="sec-title reveal">
+      <span class="t-en">What I've Built</span>
+      <span class="t-de">Was ich gebaut habe</span>
+    </div>
+    <div class="proj-grid reveal">
+      <!-- P1 -->
+      <div class="proj-card">
+        <div class="proj-num">// PROJ_01</div>
+        <div class="proj-name"><span class="t-en">Credit Card Fraud Detection</span><span class="t-de">Kreditkartenbetrugserkennung</span></div>
+        <div class="metrics"><span class="m">+15% accuracy</span><span class="m">−16% false positives</span><span class="m">−18ms latency</span></div>
+        <p class="proj-desc t-en">ML model analyzing financial transaction data. Optimized real-time pipeline reducing detection latency and improving fraud catch rate by 7%.</p>
+        <p class="proj-desc t-de">ML-Modell zur Analyse von Finanztransaktionsdaten. Optimierte Echtzeit-Pipeline zur Reduzierung der Latenz und Verbesserung der Erkennungsrate.</p>
+        <div class="stack"><span class="stag">Python</span><span class="stag">Scikit-learn</span><span class="stag">Pandas</span><span class="stag">NumPy</span><span class="stag">Matplotlib</span></div>
+        <a href="https://github.com/Dharmik0207/Credit-Card-Fraud-Detection" target="_blank" rel="noopener" class="proj-link">VIEW SOURCE →</a>
+      </div>
+      <!-- P2 -->
+      <div class="proj-card">
+        <div class="proj-num">// PROJ_02</div>
+        <div class="proj-name">SkillSync — AI Career Matching</div>
+        <div class="metrics"><span class="m">−20min/review</span><span class="m">3 AI demos</span><span class="m">Agent-based</span></div>
+        <p class="proj-desc t-en">Agent-based candidate evaluation system using resume data. Automated first-stage HR screening saving 20 minutes per application review.</p>
+        <p class="proj-desc t-de">Agentenbasiertes Bewerberbewertungssystem mit Lebenslaufdaten. Automatisierte HR-Erstbewertung, spart 20 Minuten pro Prüfung.</p>
+        <div class="stack"><span class="stag">CrewAI</span><span class="stag">LLMs</span><span class="stag">Prompt Engineering</span><span class="stag">NLP</span><span class="stag">Embeddings</span></div>
+        <a href="https://github.com/Dharmik0207/SkillSync" target="_blank" rel="noopener" class="proj-link">VIEW SOURCE →</a>
+      </div>
+      <!-- P3 -->
+      <div class="proj-card">
+        <div class="proj-num">// PROJ_03</div>
+        <div class="proj-name"><span class="t-en">ElectionScrapper — Election Data</span><span class="t-de">ElectionScrapper — Wahldaten</span></div>
+        <div class="metrics"><span class="m">Full pipeline</span><span class="m">Web scraping</span><span class="m">Data viz</span></div>
+        <p class="proj-desc t-en">End-to-end pipeline for election data extraction, cleaning and visualization using Pandas for raw dataset transformation.</p>
+        <p class="proj-desc t-de">Vollständige Pipeline für Extraktion, Bereinigung und Visualisierung von Wahldaten mit Pandas.</p>
+        <div class="stack"><span class="stag">BeautifulSoup</span><span class="stag">Requests</span><span class="stag">Pandas</span><span class="stag">Data Viz</span></div>
+        <a href="https://github.com/Dharmik0207/ElectionScrapper" target="_blank" rel="noopener" class="proj-link">VIEW SOURCE →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="sec">
+  <div class="wrap">
+    <div class="sec-label reveal">
+      <span class="t-en">03 — SKILLS</span>
+      <span class="t-de">03 — FÄHIGKEITEN</span>
+    </div>
+    <div class="sec-title reveal">Tech Stack</div>
+    <div class="skill-grid reveal">
+      <div class="sblock">
+        <div class="sblock-title"><span class="t-en">Languages</span><span class="t-de">Programmiersprachen</span></div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">R</span><span class="pill">HTML5</span><span class="pill">CSS3</span></div>
+      </div>
+      <div class="sblock">
+        <div class="sblock-title"><span class="t-en">Data &amp; ML</span><span class="t-de">Daten &amp; ML</span></div>
+        <div class="pills"><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Scikit-learn</span><span class="pill">Matplotlib</span><span class="pill">Seaborn</span></div>
+      </div>
+      <div class="sblock">
+        <div class="sblock-title">Frameworks</div>
+        <div class="pills"><span class="pill">Flask</span><span class="pill">FastAPI</span><span class="pill">Django</span><span class="pill">React.js</span></div>
+      </div>
+      <div class="sblock">
+        <div class="sblock-title"><span class="t-en">Tools &amp; Cloud</span><span class="t-de">Tools &amp; Cloud</span></div>
+        <div class="pills"><span class="pill">Git</span><span class="pill">Docker</span><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">Tableau</span><span class="pill">CI/CD</span><span class="pill">Excel</span></div>
+      </div>
+    </div>
+    <div class="lang-bars reveal">
+      <div class="lbar-item">
+        <div class="lbar-name">English</div>
+        <div class="lbar-right"><div class="lbar-lvl">C1 — ADVANCED</div><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+      </div>
+      <div class="lbar-item">
+        <div class="lbar-name">Deutsch</div>
+        <div class="lbar-right"><div class="lbar-lvl" style="color:var(--neon2)">B2 — <span class="t-en">IN PROGRESS</span><span class="t-de">LAUFEND</span></div><div class="bar"><div class="bar-fill" style="width:65%;background:var(--neon2);box-shadow:0 0 6px var(--neon2)"></div></div></div>
+      </div>
+      <div class="lbar-item">
+        <div class="lbar-name">Gujarati</div>
+        <div class="lbar-right"><div class="lbar-lvl" style="color:var(--neon3)">NATIVE</div><div class="bar"><div class="bar-fill" style="width:100%;background:var(--neon3);box-shadow:0 0 6px var(--neon3)"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATIONS ===== -->
+<section id="certifications" class="sec">
+  <div class="wrap">
+    <div class="sec-label reveal">
+      <span class="t-en">04 — CERTIFICATIONS</span>
+      <span class="t-de">04 — ZERTIFIZIERUNGEN</span>
+    </div>
+    <div class="sec-title reveal">
+      <span class="t-en">Credentials</span>
+      <span class="t-de">Zertifikate</span>
+    </div>
+    <div class="cert-grid">
+
+      <!-- CERT 1 -->
+      <div class="cert-card reveal">
+        <div class="cert-top">
+          <div class="ring ring1"></div>
+          <div class="ring ring2"></div>
+          <div class="hex-wrap">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="rgba(0,255,200,0.06)" stroke="rgba(0,255,200,0.5)" stroke-width="1.5"/>
+              <polygon points="50,12 88,30 88,70 50,88 12,70 12,30" fill="none" stroke="rgba(0,255,200,0.18)" stroke-width="1"/>
+            </svg>
+            <div class="hex-inner">
+              <span class="badge-icon">🐍</span>
+              <span class="badge-txt">DATA SCI</span>
+            </div>
+          </div>
+          <div class="cert-plat">CWH</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-name"><span class="t-en">Ultimate Job Ready Data Science Course</span><span class="t-de">Ultimate Job Ready Data Science Kurs</span></div>
+          <div class="cert-desc"><span class="t-en">Analyzed 10,000+ row datasets with Python, Pandas &amp; NumPy. Developed ML models achieving 85%+ accuracy.</span><span class="t-de">Analyse von 10.000+ Datensätzen. ML-Modelle mit über 85% Genauigkeit entwickelt.</span></div>
+          <div class="ctags"><span class="ctag">Python</span><span class="ctag">Pandas</span><span class="ctag">NumPy</span><span class="ctag">ML Models</span><span class="ctag">85%+ Accuracy</span></div>
+          <div class="cert-foot">
+            <span class="cert-status"><span class="dot"></span><span class="t-en">VERIFIED</span><span class="t-de">VERIFIZIERT</span></span>
+            <a href="https://www.codewithharry.com/courses/the-ultimate-job-ready-data-science-course/certificate" target="_blank" rel="noopener" class="cert-btn">VIEW CERT</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERT 2 -->
+      <div class="cert-card reveal">
+        <div class="cert-top" style="background:linear-gradient(135deg,rgba(255,0,110,.04),rgba(112,0,255,.04))">
+          <div class="ring ring1" style="border-color:rgba(255,0,110,.25)"></div>
+          <div class="ring ring2" style="border-color:rgba(255,0,110,.08)"></div>
+          <div class="hex-wrap">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="rgba(255,0,110,0.06)" stroke="rgba(255,0,110,0.5)" stroke-width="1.5"/>
+              <polygon points="50,12 88,30 88,70 50,88 12,70 12,30" fill="none" stroke="rgba(255,0,110,0.18)" stroke-width="1"/>
+            </svg>
+            <div class="hex-inner">
+              <span class="badge-icon" style="filter:drop-shadow(0 0 7px var(--neon2))">⚡</span>
+              <span class="badge-txt" style="color:var(--neon2)">PYTHON</span>
+            </div>
+          </div>
+          <div class="cert-plat">CWH</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-name"><span class="t-en">Python Bootcamp: Learn Python from Scratch</span><span class="t-de">Python Bootcamp: Python von Grund auf</span></div>
+          <div class="cert-desc"><span class="t-en">Built data pipeline processing 5,000+ datasets. Applied OOP principles across 3+ Python projects.</span><span class="t-de">Datenpipeline für 5.000+ Datensätze erstellt. OOP-Prinzipien in 3+ Python-Projekten angewendet.</span></div>
+          <div class="ctags"><span class="ctag">Python</span><span class="ctag">OOP</span><span class="ctag">Data Pipelines</span><span class="ctag">5000+ Datasets</span></div>
+          <div class="cert-foot">
+            <span class="cert-status" style="color:var(--neon2)"><span class="dot" style="background:var(--neon2);box-shadow:0 0 6px var(--neon2)"></span><span class="t-en">VERIFIED</span><span class="t-de">VERIFIZIERT</span></span>
+            <a href="https://www.codewithharry.com/courses/complete-python-bootcamp-learn-python-from-scratch/certificate" target="_blank" rel="noopener" class="cert-btn">VIEW CERT</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERT 3 -->
+      <div class="cert-card reveal">
+        <div class="cert-top" style="background:linear-gradient(135deg,rgba(112,0,255,.05),rgba(0,255,200,.03))">
+          <div class="ring ring1" style="border-color:rgba(112,0,255,.25)"></div>
+          <div class="ring ring2" style="border-color:rgba(112,0,255,.08)"></div>
+          <div class="hex-wrap">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="rgba(112,0,255,0.08)" stroke="rgba(112,0,255,0.5)" stroke-width="1.5"/>
+              <polygon points="50,12 88,30 88,70 50,88 12,70 12,30" fill="none" stroke="rgba(112,0,255,0.18)" stroke-width="1"/>
+            </svg>
+            <div class="hex-inner">
+              <span class="badge-icon" style="filter:drop-shadow(0 0 7px #b388ff)">☕</span>
+              <span class="badge-txt" style="color:#b388ff">JAVA</span>
+            </div>
+          </div>
+          <div class="cert-plat" style="color:#b388ff;border-color:rgba(112,0,255,.3);background:rgba(112,0,255,.05)">UDEMY</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-name"><span class="t-en">Java Programming for Complete Beginners</span><span class="t-de">Java-Programmierung für Einsteiger</span></div>
+          <div class="cert-desc"><span class="t-en">Core Java: OOP, Collections Framework, Exception Handling and Data Structures for backend development.</span><span class="t-de">Core Java: OOP, Collections Framework, Exception Handling und Datenstrukturen für Backend-Entwicklung.</span></div>
+          <div class="ctags"><span class="ctag">Java</span><span class="ctag">OOP</span><span class="ctag">Collections</span><span class="ctag">Exception Handling</span></div>
+          <div class="cert-foot">
+            <span class="cert-status" style="color:#b388ff"><span class="dot" style="background:#b388ff;box-shadow:0 0 6px #b388ff"></span><span class="t-en">VERIFIED</span><span class="t-de">VERIFIZIERT</span></span>
+            <a href="https://www.udemy.com/certificate/UC-50c4408b-cdc9-4657-b2d9-02eedb89a4ad/" target="_blank" rel="noopener" class="cert-btn" style="background:#b388ff">VIEW CERT</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-l">
+    <span class="t-en">© 2026 <span>Dharmik Gadhiya</span> — Frankfurt, Germany</span>
+    <span class="t-de">© 2026 <span>Dharmik Gadhiya</span> — Frankfurt, Deutschland</span>
+  </div>
+  <div class="foot-r">
+    <a href="https://github.com/Dharmik0207" target="_blank" rel="noopener">GITHUB</a>
+    <a href="https://www.linkedin.com/in/dharmik-gadhiya-96261425b/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="mailto:dharmikgadhiya0207@gmail.com">EMAIL</a>
+  </div>
+</footer>
+
+<script>
+// ===== LANGUAGE TOGGLE =====
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.getElementById('btn-en').classList.toggle('on', lang === 'en');
+  document.getElementById('btn-de').classList.toggle('on', lang === 'de');
+  // Save preference
+  try { localStorage.setItem('lang', lang); } catch(e){}
+}
+// Restore saved preference on load
+(function(){
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'de') setLang('de');
+  } catch(e){}
+})();
+
+// ===== SCROLL REVEAL — IntersectionObserver (performant) =====
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) {
+      // Stagger delay for grouped items
+      setTimeout(function() {
+        entry.target.classList.add('vis');
+      }, i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
